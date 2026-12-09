@@ -1,0 +1,74 @@
+/*
+    Enter number of elements: 7
+    Enter 7 elements:
+    85
+    66
+    3
+    80
+    93
+    88
+    90
+
+    Difference is: 1
+*/
+#include<stdio.h>
+#include<stdlib.h>
+
+int Frequency(int Arr[], int iLength)
+{
+    int iCnt = 0;
+    int iEven = 0, iOdd = 0;
+
+    for(iCnt = 0; iCnt < iLength; iCnt++)
+    {
+        if(Arr[iCnt] % 2 == 0)
+        {
+            iEven++;
+        }
+        else
+        {
+            iOdd++;
+        }
+    }
+
+    return (iEven - iOdd);
+}
+
+int main()
+{
+    int iSize = 0, iRet = 0, iCnt = 0;
+    int *p = NULL;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &iSize);
+
+    if(iSize <= 0)
+    {
+        printf("Invalid size");
+        return -1;
+    }
+
+    p = (int *)malloc(iSize * sizeof(int));
+
+    if(p == NULL)
+    {
+        printf("Unable to allocate memory");
+        return -1;
+    }
+
+    printf("Enter %d elements:\n", iSize);
+
+    for(iCnt = 0; iCnt < iSize; iCnt++)
+    {
+        printf("Enter element %d: ", iCnt + 1);
+        scanf("%d", &p[iCnt]);
+    }
+
+    iRet = Frequency(p, iSize);
+
+    printf("Difference is: %d\n", iRet);
+
+    free(p);
+
+    return 0;
+}
