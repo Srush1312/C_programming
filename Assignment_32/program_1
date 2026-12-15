@@ -1,1 +1,18 @@
+//output: *   *   *   *   *
 
+#include <stdio.h>
+
+void Display(int n)
+{
+    if(n <= 5)
+    {
+        printf("*   ");
+        Display(n + 1);
+    }
+}
+
+int main()
+{
+    Display(1);
+    return 0;
+}
