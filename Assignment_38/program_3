@@ -1,0 +1,89 @@
+/*
+product of all digits of all elements
+Input: 11 -> 20 -> 32 -> 41
+Output: 1 2 6 4
+*/
+
+#include<stdio.h>
+#include<stdlib.h>
+
+typedef int BOOL;
+#define TRUE 1
+#define FALSE 0
+
+struct node
+{
+    int Data;
+    struct node *Next;
+};
+
+typedef struct node NODE;
+typedef struct node* PNODE;
+typedef struct node** PPNODE;
+
+void InsertFirst(PPNODE Head, int no)
+{
+    PNODE newn = NULL;
+
+    newn = (PNODE)malloc(sizeof(NODE));
+
+    newn->Data = no;
+    newn->Next = *Head;
+
+    *Head = newn;
+}
+
+void DisplayProduct(PNODE Head)
+{
+    int no, digit, product;
+
+    while(Head != NULL)
+    {
+        no = Head->Data;
+        product = 1;
+
+        while(no != 0)
+        {
+            digit = no % 10;
+
+            if(digit != 0)
+            {
+                product = product * digit;
+            }
+
+            no = no / 10;
+        }
+
+        printf("%d\t", product);
+
+        Head = Head->Next;
+    }
+}
+
+void Display(PNODE Head)
+{
+    while(Head != NULL)
+    {
+        printf("|%d|->", Head->Data);
+        Head = Head->Next;
+    }
+    printf("NULL\n");
+}
+
+int main()
+{
+    PNODE First = NULL;
+
+    InsertFirst(&First, 41);
+    InsertFirst(&First, 32);
+    InsertFirst(&First, 20);
+    InsertFirst(&First, 11);
+
+    printf("Linked List:\n");
+    Display(First);
+
+    printf("Product of Digits:\n");
+    DisplayProduct(First);
+
+    return 0;
+}

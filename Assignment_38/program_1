@@ -1,1 +1,86 @@
+/*
+Input: 11 -> 28 -> 17 -> 41 -> 6 -> 89
+Output: 11 -> 82 -> 71 -> 14 -> 6 -> 98
+*/
 
+#include<stdio.h>
+#include<stdlib.h>
+
+typedef int BOOL;
+#define TRUE 1
+#define FALSE 0
+
+struct node
+{
+    int Data;
+    struct node *Next;
+};
+
+typedef struct node NODE;
+typedef struct node* PNODE;
+typedef struct node** PPNODE;
+
+void InsertFirst(PPNODE Head, int no)
+{
+    PNODE newn = NULL;
+
+    newn = (PNODE)malloc(sizeof(NODE));
+
+    newn->Data = no;
+    newn->Next = *Head;
+
+    *Head = newn;
+}
+
+void Reverse(PNODE Head)
+{
+    int no, rev, digit;
+
+    while(Head != NULL)
+    {
+        no = Head->Data;
+        rev = 0;
+
+        while(no != 0)
+        {
+            digit = no % 10;
+            rev = rev * 10 + digit;
+            no = no / 10;
+        }
+
+        Head->Data = rev;
+        Head = Head->Next;
+    }
+}
+
+void Display(PNODE Head)
+{
+    while(Head != NULL)
+    {
+        printf("|%d|->", Head->Data);
+        Head = Head->Next;
+    }
+    printf("NULL\n");
+}
+
+int main()
+{
+    PNODE First = NULL;
+
+    InsertFirst(&First, 89);
+    InsertFirst(&First, 6);
+    InsertFirst(&First, 41);
+    InsertFirst(&First, 17);
+    InsertFirst(&First, 28);
+    InsertFirst(&First, 11);
+
+    printf("Original Linked List:\n");
+    Display(First);
+
+    Reverse(First);
+
+    printf("Reversed Elements:\n");
+    Display(First);
+
+    return 0;
+}

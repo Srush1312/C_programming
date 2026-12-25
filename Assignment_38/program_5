@@ -1,0 +1,89 @@
+/*
+largest digit of all elements
+Input: 11 -> 250 -> 532 -> 419
+Output: 1 5 5 9
+*/
+
+#include<stdio.h>
+#include<stdlib.h>
+
+typedef int BOOL;
+#define TRUE 1
+#define FALSE 0
+
+struct node
+{
+    int Data;
+    struct node *Next;
+};
+
+typedef struct node NODE;
+typedef struct node* PNODE;
+typedef struct node** PPNODE;
+
+void InsertFirst(PPNODE Head, int no)
+{
+    PNODE newn = NULL;
+
+    newn = (PNODE)malloc(sizeof(NODE));
+
+    newn->Data = no;
+    newn->Next = *Head;
+
+    *Head = newn;
+}
+
+void DisplayLarge(PNODE Head)
+{
+    int no, digit, large;
+
+    while(Head != NULL)
+    {
+        no = Head->Data;
+        large = 0;
+
+        while(no != 0)
+        {
+            digit = no % 10;
+
+            if(digit > large)
+            {
+                large = digit;
+            }
+
+            no = no / 10;
+        }
+
+        printf("%d\t", large);
+
+        Head = Head->Next;
+    }
+}
+
+void Display(PNODE Head)
+{
+    while(Head != NULL)
+    {
+        printf("|%d|->", Head->Data);
+        Head = Head->Next;
+    }
+    printf("NULL\n");
+}
+
+int main()
+{
+    PNODE First = NULL;
+
+    InsertFirst(&First, 419);
+    InsertFirst(&First, 532);
+    InsertFirst(&First, 250);
+    InsertFirst(&First, 11);
+
+    printf("Linked List:\n");
+    Display(First);
+
+    printf("Largest Digits:\n");
+    DisplayLarge(First);
+
+    return 0;
+}

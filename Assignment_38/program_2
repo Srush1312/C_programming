@@ -1,0 +1,90 @@
+/*
+all palindrome elements of singly linked list
+Input: 11 -> 28 -> 17 -> 414 -> 6 -> 89
+Output: 11 414 6
+*/
+
+#include<stdio.h>
+#include<stdlib.h>
+
+typedef int BOOL;
+#define TRUE 1
+#define FALSE 0
+
+struct node
+{
+    int Data;
+    struct node *Next;
+};
+
+typedef struct node NODE;
+typedef struct node* PNODE;
+typedef struct node** PPNODE;
+
+void InsertFirst(PPNODE Head, int no)
+{
+    PNODE newn = NULL;
+
+    newn = (PNODE)malloc(sizeof(NODE));
+
+    newn->Data = no;
+    newn->Next = *Head;
+
+    *Head = newn;
+}
+
+void DisplayPalindrome(PNODE Head)
+{
+    int no, temp, rev, digit;
+
+    while(Head != NULL)
+    {
+        no = Head->Data;
+        temp = no;
+        rev = 0;
+
+        while(temp != 0)
+        {
+            digit = temp % 10;
+            rev = rev * 10 + digit;
+            temp = temp / 10;
+        }
+
+        if(no == rev)
+        {
+            printf("%d\t", no);
+        }
+
+        Head = Head->Next;
+    }
+}
+
+void Display(PNODE Head)
+{
+    while(Head != NULL)
+    {
+        printf("|%d|->", Head->Data);
+        Head = Head->Next;
+    }
+    printf("NULL\n");
+}
+
+int main()
+{
+    PNODE First = NULL;
+
+    InsertFirst(&First, 89);
+    InsertFirst(&First, 6);
+    InsertFirst(&First, 414);
+    InsertFirst(&First, 17);
+    InsertFirst(&First, 28);
+    InsertFirst(&First, 11);
+
+    printf("Linked List:\n");
+    Display(First);
+
+    printf("Palindrome Elements:\n");
+    DisplayPalindrome(First);
+
+    return 0;
+}
