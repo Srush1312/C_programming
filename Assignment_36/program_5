@@ -1,0 +1,71 @@
+/*
+program that returns the smallest 
+element from a singly linked list.
+
+output:Smallest element: 20
+*/
+
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node
+{
+    int Data;
+    struct node *Next;
+};
+
+typedef struct node NODE;
+typedef NODE* PNODE;
+typedef NODE** PPNODE;
+
+void InsertFirst(PPNODE Head, int no)
+{
+    PNODE newn = (PNODE)malloc(sizeof(NODE));
+
+    newn->Data = no;
+    newn->Next = *Head;
+    *Head = newn;
+}
+
+int Minimum(PNODE Head)
+{
+    int min;
+
+    if (Head == NULL)
+    {
+        return -1;
+    }
+
+    min = Head->Data;
+
+    while (Head != NULL)
+    {
+        if (Head->Data < min)
+        {
+            min = Head->Data;
+        }
+
+        Head = Head->Next;
+    }
+
+    return min;
+}
+
+int main()
+{
+    PNODE First = NULL;
+    int ret = 0;
+
+    InsertFirst(&First, 640);
+    InsertFirst(&First, 240);
+    InsertFirst(&First, 20);
+    InsertFirst(&First, 230);
+    InsertFirst(&First, 110);
+
+    ret = Minimum(First);
+
+    printf("Smallest element: %d\n", ret);
+
+    return 0;
+}
