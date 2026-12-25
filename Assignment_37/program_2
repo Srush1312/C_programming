@@ -1,0 +1,76 @@
+/*
+A prime number is a number that 
+is divisible only by 1 and itself.
+
+output:Prime numbers are: 11  17  41  89
+*/
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node
+{
+    int Data;
+    struct node *Next;
+};
+
+typedef struct node NODE;
+typedef NODE* PNODE;
+typedef NODE** PPNODE;
+
+void InsertFirst(PPNODE Head, int no)
+{
+    PNODE newn = (PNODE)malloc(sizeof(NODE));
+
+    newn->Data = no;
+    newn->Next = *Head;
+    *Head = newn;
+}
+
+int DisplayPrime(PNODE Head)
+{
+    int i, count, total = 0;
+
+    while (Head != NULL)
+    {
+        count = 0;
+
+        if (Head->Data > 1)
+        {
+            for (i = 1; i <= Head->Data; i++)
+            {
+                if (Head->Data % i == 0)
+                {
+                    count++;
+                }
+            }
+
+            if (count == 2)
+            {
+                printf("%d  ", Head->Data);
+                total++;
+            }
+        }
+
+        Head = Head->Next;
+    }
+
+    return total;
+}
+
+int main()
+{
+    PNODE First = NULL;
+
+    InsertFirst(&First, 89);
+    InsertFirst(&First, 22);
+    InsertFirst(&First, 41);
+    InsertFirst(&First, 17);
+    InsertFirst(&First, 20);
+    InsertFirst(&First, 11);
+
+    printf("Prime numbers are: ");
+    DisplayPrime(First);
+
+    return 0;
+}

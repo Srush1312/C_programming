@@ -1,0 +1,61 @@
+/*This program calculates the addition of all even
+numbers present in the linked list.
+
+output:Addition of even elements: 52
+*/
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node
+{
+    int Data;
+    struct node *Next;
+};
+
+typedef struct node NODE;
+typedef NODE* PNODE;
+typedef NODE** PPNODE;
+
+void InsertFirst(PPNODE Head, int no)
+{
+    PNODE newn = (PNODE)malloc(sizeof(NODE));
+
+    newn->Data = no;
+    newn->Next = *Head;
+    *Head = newn;
+}
+
+int AdditionEven(PNODE Head)
+{
+    int sum = 0;
+
+    while (Head != NULL)
+    {
+        if (Head->Data % 2 == 0)
+        {
+            sum = sum + Head->Data;
+        }
+
+        Head = Head->Next;
+    }
+
+    return sum;
+}
+
+int main()
+{
+    PNODE First = NULL;
+    int ret = 0;
+
+    InsertFirst(&First, 41);
+    InsertFirst(&First, 32);
+    InsertFirst(&First, 20);
+    InsertFirst(&First, 11);
+
+    ret = AdditionEven(First);
+
+    printf("Addition of even elements: %d\n", ret);
+
+    return 0;
+}
